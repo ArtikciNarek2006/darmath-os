@@ -13,7 +13,7 @@ I built DARMATH OS independently and tested it on my own PCs. It includes KDE Pl
 The August 18 build is `18_AUG_2-amd64.hybrid.iso`, an approximately 13 GB image for x86-64 PCs.
 
 > [!WARNING]
-> Installing DARMATH OS erases data on the target drive. Back up your files and use a blank test disk or a VM for a first install.
+> Installing DARMATH OS erases data on the target drive. Back up your files.
 
 ## How the image is assembled
 
