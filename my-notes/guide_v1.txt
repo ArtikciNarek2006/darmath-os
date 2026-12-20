@@ -19,3 +19,10 @@ lb config
 
 # Add debian installer or calamares installer too
 echo debian-installer-launcher >> config/package-lists/my.list.chroot
+
+
+
+git clean commits commads
+
+sudo git reflog expire --expire=now --all
+sudo git gc --prune=now --aggressive
