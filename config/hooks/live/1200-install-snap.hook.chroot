@@ -1,0 +1,53 @@
+#!/bin/bash
+
+set -e
+
+echo "=== Live Hooks: Setting up Snapd & Pre-seeding Snaps ==="
+
+if ! command -v snap >/dev/null 2>&1; then
+    echo "ERROR: snapd is not installed. Add 'snapd' to your config/package-lists/"
+    exit 1
+fi
+
+WORK_DIR=$(mktemp -d)
+MODEL_ASSERTION="${WORK_DIR}/model.assertion"
+IMAGE_DIR="${WORK_DIR}/image"
+SEED_DIR="/var/lib/snapd/seed"
+
+echo "==> downloading snaps archive"
+wget -nv  --no-check-certificate http://127.0.0.1:44800/snaps.tar.gz -O "${WORK_DIR}/snaps.tar.gz"
+if [ ! -f "${WORK_DIR}/snaps.tar.gz" ]; then
+    echo "ERROR: download did not get snaps.tar.gz"
+    echo "Contents of \$WORKDIR ${WORK_DIR}:"
+    find "${WORK_DIR}" -maxdepth 4
+    rm -rf "${WORK_DIR}"
+    exit 1
+fi
+
+echo "==> extracting snaps archive"
+mkdir -p "${IMAGE_DIR}"
+if ! tar -xvf "${WORK_DIR}/snaps.tar.gz" -C "${IMAGE_DIR}"; then
+    echo "ERROR: extraction failed on snaps.tar.gz"
+    echo "Contents of \$WORKDIR ${WORK_DIR}:"
+    find "${WORK_DIR}" -maxdepth 4
+    rm -rf "${WORK_DIR}"
+    exit 1
+fi
+
+SEED_SRC="${IMAGE_DIR}/var/lib/snapd/seed"
+
+if [ ! -d "${SEED_SRC}" ]; then
+    echo "ERROR: prepare-image did not produce a seed directory at ${SEED_SRC}."
+    echo "Contents of ${IMAGE_DIR}:"
+    find "${IMAGE_DIR}" -maxdepth 4
+    rm -rf "${WORK_DIR}"
+    exit 1
+fi
+
+echo "==> Installing seed into ${SEED_DIR}..."
+mkdir -p "${SEED_DIR}"
+cp -a "${SEED_SRC}/." "${SEED_DIR}/"
+
+rm -rf "${WORK_DIR}"
+
+echo "=== Live Hooks: Snapd seeding complete ==="

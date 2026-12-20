@@ -1,0 +1,13 @@
+[Unit]
+Description=Load HeeksCAD Docker Image (Run Once)
+After=docker.service containerd.service
+Requires=docker.service containerd.service
+ConditionPathExists=/opt/heekscad-docker/load_image.sh
+
+[Service]
+Type=oneshot
+ExecStart=/opt/heekscad-docker/load_image.sh
+ExecStartPost=-/bin/systemctl disable load_heekscad_docker_image.service
+
+[Install]
+WantedBy=multi-user.target

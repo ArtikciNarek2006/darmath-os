@@ -1,0 +1,13 @@
+[Unit]
+Description=Setup Distrobox FreeCAD Container
+After=docker.service containerd.service
+Requires=docker.service containerd.service
+ConditionPathExists=/opt/distrobox-freecad/setup.sh
+
+[Service]
+Type=oneshot
+ExecStart=/opt/distrobox-freecad/setup.sh
+ExecStartPost=-/bin/systemctl disable setup_distrobox_freecad.service
+
+[Install]
+WantedBy=multi-user.target

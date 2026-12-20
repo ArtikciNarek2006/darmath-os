@@ -1,0 +1,65 @@
+# --- Files ---
+7zip
+arj
+rar
+unrar-free
+bzip2
+cpio
+kdiff3
+kompare
+krename
+ntfs-3g
+lsof
+
+
+# --- Python ---
+python-is-python3
+python3-venv
+python3-wxgtk4.0
+python3-dbus
+
+
+# --- Administrative ---
+sudo
+whois
+vim-gtk3
+fastfetch
+lm-sensors
+htop
+nmap
+hollywood
+npm
+
+
+# --- Other ---
+net-tools
+libncurses6
+libncursesw6
+command-not-found
+fuse
+curl
+tree
+wget
+netcat-openbsd
+
+# essential
+default-jre
+adb
+fastboot
+ethtool
+ffmpeg
+git
+
+docker.io
+docker-compose
+distrobox
+
+# --- Flatpak ---
+flatpak
+kde-config-flatpak
+plasma-discover-backend-flatpak
+
+# --- Snapd ---
+snapd
+xdelta3
+plasma-discover-backend-snap

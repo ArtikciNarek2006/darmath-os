@@ -1,0 +1,17 @@
+[Unit]
+Description=Custom Snaps Installation (Run Once)
+After=snapd.service snapd.socket snapd.seeded.service
+Wants=snapd.seeded.service
+Requires=snapd.service
+ConditionPathExists=/opt/install_snaps_custom.sh
+
+[Service]
+Type=oneshot
+ExecStart=/opt/install_snaps_custom.sh
+ExecStartPost=-/bin/systemctl disable install_snaps_custom.service
+ExecStartPost=/bin/rm -f /opt/install_snaps_custom.sh
+ExecStartPost=/bin/rm -f /etc/systemd/system/install_snaps_custom.service
+ExecStartPost=/bin/systemctl daemon-reload
+
+[Install]
+WantedBy=multi-user.target

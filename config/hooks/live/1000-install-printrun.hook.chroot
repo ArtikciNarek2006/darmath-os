@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -e
+
+RED='\e[0;31m'
+GRE='\e[0;32m'
+YEL='\e[0;33m'
+YELI='\e[0;93m'
+CYAN='\e[0;36m'
+RES='\e[0m'
+
+echo "=== Installing printrun via pip: ... ==="
+
+/opt/printrun/printrun-update
+
+echo "=== Installing printrun via pip: ${GRE}COMPLETE${RES} ==="

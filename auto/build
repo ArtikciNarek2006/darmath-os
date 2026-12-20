@@ -1,0 +1,9 @@
+#!/bin/sh
+
+set -e
+
+'HelperNarek/prepare.sh' serve-non-interactive > /dev/null 2>&1 &
+
+lb build noauto "${@}" 2>&1 | tee build.log
+
+fuser -k 44800/tcp || true

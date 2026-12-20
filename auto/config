@@ -1,0 +1,20 @@
+#!/bin/sh
+
+set -e
+
+lb config noauto \
+    --mode debian \
+    --distribution trixie \
+    --architectures amd64 \
+    --debian-installer live \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --memtest none \
+    --apt-indices true \
+    --apt-recommends true \
+    --backports false \
+    --chroot-filesystem squashfs \
+    --chroot-squashfs-compression-type gzip \
+    --chroot-squashfs-compression-level 2 \
+    --security "true" \
+    --updates "true" \
+    "${@}"

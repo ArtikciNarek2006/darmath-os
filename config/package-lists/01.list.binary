@@ -1,0 +1,14 @@
+linux-image-amd64
+grub-pc
+grub-common
+parted
+e2fsprogs
+dosfstools
+util-linux
+sudo
+locales
+keyboard-configuration
+console-setup
+tzdata
+sddm 
+desktop-base 
