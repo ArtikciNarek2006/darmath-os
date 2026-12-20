@@ -1,14 +1,19 @@
 # DARMATH OS
 
-A Debian 13 live and installable image designed to make Armath classroom PCs easier to restore. The project grew out of a practical problem. Labs were passing around physical hard drives to repair PCs by cloning one disk onto another. A downloadable installer gives technicians another way to restore a PC and start with the same desktop and classroom tools.
+DARMATH OS is a Debian 13 live and installable image for setting up and restoring Armath classroom PCs. The downloadable installer gives technicians an alternative to moving drives between PCs for disk-to-disk cloning, with the same desktop and classroom tools ready after installation.
 
-I built DARMATH OS independently and tested it on my own PCs. The image includes KDE Plasma defaults, a ready-to-use Chrome profile, and tools for CAD/CAM, 3D printing, and classroom programming.
+I built DARMATH OS independently and tested it on my own PCs. It includes KDE Plasma defaults, a ready-to-use Chrome profile, and tools for CAD/CAM, 3D printing, and classroom programming. The standard Debian APT repositories are enabled for updates and additional software.
+
+**CNC compatibility:** CNC setups that require a real-time kernel or parallel-port (LPT) control need a different configuration.
 
 ## Download the ISO
 
 **[Browse the WebDAV release directory](https://ndav.revio-lab.me/Debyan_isos/18_aug_N2/)**
 
-The August 18 build is `18_AUG_2-amd64.hybrid.iso`, an approximately 13 GB image for x86-64 PCs. The installer was designed for dedicated lab PCs and can repartition the target drive. Use a blank test disk or a VM for a first install.
+The August 18 build is `18_AUG_2-amd64.hybrid.iso`, an approximately 13 GB image for x86-64 PCs.
+
+> [!WARNING]
+> Installing DARMATH OS erases data on the target drive. Back up your files and use a blank test disk or a VM for a first install.
 
 ## How the image is assembled
 
@@ -28,6 +33,8 @@ The Git tree is a source snapshot. Rebuilding the August image requires the sepa
 - [Aghues packaging](https://github.com/ArtikciNarek2006/aghues-installation) brings the Armenian Logo programming environment into the image.
 - A FreeCAD 0.19.1 container uses Distrobox to expose FreeCAD in the desktop menu.
 - PrintRun, Inkscape, and other classroom tools are included in the image.
+
+The August release includes package manifests for its [Flatpak apps](https://ndav.revio-lab.me/Debyan_isos/18_aug_N2/flatpak.list) and [Snap apps and runtimes](https://ndav.revio-lab.me/Debyan_isos/18_aug_N2/snap.list).
 
 ## Maintenance and licensing
 
