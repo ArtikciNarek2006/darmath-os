@@ -1,0 +1,21 @@
+step 1:  install dependencies on host
+sudo apt update
+sudo apt install live-build live-config live-tools live-manual debootstrap squashfs-tools
+
+????
+????
+sudo apt update
+sudo apt install -y live-build xorriso isolinux syslinux-utils grub-pc-bin grub-efi-amd64-bin mtools squashfs-tools
+
+
+step 2: init
+
+mkdir -p  ~/COS
+cd ~/COS
+mkdir -p auto
+# create auto/config auto/build auto/clean
+chmod +x auto/*
+lb config
+
+# Add debian installer or calamares installer too
+echo debian-installer-launcher >> config/package-lists/my.list.chroot
